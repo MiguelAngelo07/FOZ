@@ -24,8 +24,8 @@ em{font-style:italic}.num{font-variant-numeric:tabular-nums}
 .burger::before,.burger::after,.burger i{content:"";position:absolute;left:4px;right:4px;height:1.5px;background:currentColor}.burger::before{top:5px}.burger i{top:11px}.burger::after{top:17px}
 @media(max-width:900px){.burger{display:block}.links{position:fixed;inset:0 0 auto;flex-direction:column;align-items:center;gap:22px;background:var(--cream);color:var(--ink);padding:90px 0 34px;transform:translateY(-100%);transition:transform .4s cubic-bezier(.32,.72,0,1);font-size:.95rem}.links.open{transform:none}}
 /* Hero */
-.hero{position:relative;min-height:100svh;display:grid;align-items:end;color:#fff;padding:120px 0 clamp(28px,5vw,56px);overflow:hidden}
-.hero .bg{position:absolute;inset:0;background:center/cover;transform:scale(1.05);animation:settle 2.4s var(--ease) forwards}
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;color:#fff;padding:120px 0 clamp(28px,5vw,56px);overflow:clip}
+.hero .bg{position:absolute;inset:0;background:center/cover;transform:scale(1.05);animation:settle 2.4s var(--ease) forwards,drift 26s 2.4s ease-in-out infinite alternate}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(30,25,22,.4),rgba(30,25,22,.12) 40%,rgba(30,25,22,.78))}
 .hero .wrap{position:relative;z-index:2;width:100%}
@@ -33,7 +33,7 @@ em{font-style:italic}.num{font-variant-numeric:tabular-nums}
 .ln{display:block;overflow:hidden;padding-bottom:.1em}.ln>span{display:block;transform:translateY(105%);animation:up .9s var(--ease) both}.ln:nth-child(2)>span{animation-delay:.12s}
 .hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:clamp(28px,4vw,52px);animation:fade .8s .5s var(--ease) both}
 .hero-foot p{font-size:.78rem;letter-spacing:.06em;opacity:.85;text-align:right;line-height:1.8}
-@keyframes up{to{transform:none}}@keyframes fade{from{opacity:0}}@keyframes settle{to{transform:none}}
+@keyframes up{to{transform:none}}@keyframes fade{from{opacity:0}}@keyframes settle{to{transform:none}}@keyframes drift{to{transform:scale(1.07) translate(-1%,-1.5%)}}
 /* Manifesto */
 .manifesto{padding:clamp(110px,18vw,220px) 0}.manifesto p{font:300 clamp(1.9rem,4.6vw,3.9rem)/1.22 var(--serif);letter-spacing:-.015em;max-width:21em;text-wrap:balance}
 .tag{display:flex;align-items:center;gap:14px;font-size:.75rem;letter-spacing:.14em;color:var(--accent);margin-bottom:34px}.tag::before{content:"";width:48px;height:1px;background:var(--accent)}
@@ -41,7 +41,7 @@ em{font-style:italic}.num{font-variant-numeric:tabular-nums}
 .cinema{background:var(--dark);color:#EDE6DC;padding:clamp(80px,12vw,150px) 0;position:relative;isolation:isolate}
 .cinema::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.07;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .cin-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(30px,5vw,56px)}.cin-head h2{font-size:clamp(2.6rem,6.5vw,5.4rem);margin:0}
-.lead-film{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:#000;cursor:pointer;border:0;color:#fff;text-align:left}
+.lead-film{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:clip;background:#000;cursor:pointer;border:0;color:#fff;text-align:left}
 .lead-film img,.thumb img{width:100%;height:100%;object-fit:cover;filter:saturate(.88) contrast(1.04) sepia(.1);transition:transform .8s var(--ease)}
 .lead-film::after,.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(20,16,14,.6))}
 .cap{position:absolute;z-index:2;left:clamp(18px,3vw,40px);bottom:clamp(16px,3vw,36px)}.cap h3{font-size:clamp(1.8rem,4vw,3.4rem);font-weight:300}.cap small{font-size:.85rem;opacity:.85}
@@ -65,7 +65,7 @@ cite.who{display:block;margin-top:26px;font:400 .85rem var(--sans);font-style:no
 .arrows{display:flex;gap:10px}.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;transition:transform 160ms var(--ease),background-color .25s,color .25s}.arrows button:disabled{opacity:.25}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 24px}@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.grid{grid-template-columns:1fr}}
 .card{cursor:pointer;background:none;border:0;text-align:left;color:inherit;font:inherit;transition:transform 160ms var(--ease)}
-.thumb{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--sand)}
+.thumb{position:relative;aspect-ratio:4/5;overflow:clip;background:var(--sand)}
 .play{position:absolute;z-index:2;top:50%;left:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(250,248,245,.92);display:grid;place-items:center;transition:transform .35s var(--ease),background-color .25s}
 .play::before{content:"";border-left:15px solid var(--ink);border-block:9px solid transparent;margin-left:4px}
 .dur{position:absolute;z-index:2;right:12px;bottom:12px;color:#fff;font-size:.75rem;font-variant-numeric:tabular-nums}.card h3{margin-top:16px}.card small{color:var(--muted);font-size:.82rem}
@@ -97,5 +97,34 @@ form .btn{justify-self:start}.ok{display:none;padding:18px 22px;border-left:2px 
 .modal iframe{width:100%;height:100%;border:0}.modal .x{position:absolute;top:-44px;right:0;background:none;border:0;color:#fff;font-size:2rem;cursor:pointer;line-height:1}
 /* Revelar ao rolar: só com JS, curto, sem metrônomo */
 .js .fx{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}.js .fx.in{opacity:1;transform:none}
-@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.ln>span{transform:none}.js .fx{opacity:1;transform:none}html{scroll-behavior:auto}}
+/* Transição entre páginas: a nova tela sobe como uma cortina; o menu fica fixo */
+@view-transition{navigation:auto}
+#top{view-transition-name:nav}
+::view-transition-old(root){animation:vt-out .5s var(--ease) both;mix-blend-mode:normal}
+::view-transition-new(root){animation:vt-in .6s var(--ease) both;mix-blend-mode:normal}
+@keyframes vt-out{to{transform:translateY(-5%);opacity:.35}}@keyframes vt-in{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.ln>span{transform:none}.js .fx{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* Instantes: fotos que se abrem em leque, em 3D, conforme a rolagem */
+.moments{padding:clamp(70px,10vw,130px) 0;overflow:clip}
+.strip{display:flex;gap:clamp(10px,2vw,24px);perspective:1400px;align-items:flex-start}
+.strip figure{flex:1;aspect-ratio:3/4;overflow:clip;background:var(--sand)}.strip figure:nth-child(even){margin-top:clamp(24px,5vw,72px)}.strip figure:nth-child(3){z-index:2}
+.strip img{width:100%;height:100%;object-fit:cover;filter:saturate(.88) contrast(1.04) sepia(.1)}
+.strip figure:nth-child(1){--sx:220%;--ry:-35deg;--rz:-6deg}.strip figure:nth-child(2){--sx:110%;--ry:-20deg;--rz:-3deg}.strip figure:nth-child(3){--sx:0%;--ry:0deg;--rz:0deg}.strip figure:nth-child(4){--sx:-110%;--ry:20deg;--rz:3deg}.strip figure:nth-child(5){--sx:-220%;--ry:35deg;--rz:6deg}
+@media(max-width:700px){.strip{display:grid;grid-template-columns:1fr 1fr}.strip figure{--sx:0%!important}.strip figure:nth-child(5){display:none}}
+/* Efeitos ligados à rolagem: CSS puro, fora da thread principal (sem suporte = tudo estático) */
+.tilt{transform-style:preserve-3d}
+.tilt::before{content:"";position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.2),transparent 55%);transition:opacity .3s}
+.tilt.on::before{opacity:1}
+@supports (animation-timeline:view()){
+.hero .wrap{animation:lift 1ms linear both;animation-timeline:scroll(root);animation-range:0 70vh}
+.lead-film{animation:frame 1ms linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
+.lead-film img{scale:1.14;animation:par 1ms linear both;animation-timeline:view();animation-range:cover}
+.thumb{animation:unveil 1ms linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+.strip figure{animation:spread 1ms linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+@keyframes lift{to{transform:translateY(-9vh);opacity:0}}
+@keyframes frame{from{clip-path:inset(10% 8% round 4px)}to{clip-path:inset(0 round 0)}}
+@keyframes par{from{translate:0 -6%}to{translate:0 6%}}
+@keyframes unveil{from{clip-path:inset(14% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes spread{from{transform:translateX(var(--sx)) rotateY(var(--ry)) rotate(var(--rz))}to{transform:none}}
+}

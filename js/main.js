@@ -32,3 +32,15 @@ const pf=$('#pf');if(pf){const draw=c=>fill(pf,VIDEOS.filter(v=>c==='all'||v.cat
 const tg=$('#tg');if(tg){const n=+(tg.dataset.n||DEPOS.length);tg.innerHTML=DEPOS.slice(0,n).map(([q,c])=>`<figure class="t fx"><blockquote>“${q}”</blockquote><cite>${c}</cite></figure>`).join('')}
 const f=$('#form');if(f)f.onsubmit=e=>{e.preventDefault();const b=$('button',f);b.disabled=true;b.textContent='Enviando…';setTimeout(()=>{b.textContent='Mensagem enviada';$('#ok').classList.add('show');f.reset()},900)};
 const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&(x.target.classList.add('in'),io.unobserve(x.target))),{threshold:.12});$$('.fx').forEach(e=>io.observe(e));
+/* Inclinação 3D com brilho (só mouse; decorativa, com inércia) */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+$$('.lead-film').forEach(e=>{e.classList.add('tilt');e.dataset.tilt=3});
+new MutationObserver(()=>$$('.thumb:not(.tilt)').forEach(e=>{e.classList.add('tilt');e.dataset.tilt=6})).observe(document.body,{childList:true,subtree:true});
+const S=new Map();let raf=0;
+const tick=()=>{raf=0;for(const[e,s]of S){s.x+=(s.tx-s.x)*.12;s.y+=(s.ty-s.y)*.12;const rest=Math.abs(s.tx-s.x)<.01&&Math.abs(s.ty-s.y)<.01;
+if(rest&&!s.tx&&!s.ty){e.style.transform='';e.classList.remove('on');S.delete(e)}else e.style.transform=`perspective(900px) rotateX(${s.y}deg) rotateY(${s.x}deg)`}
+if(S.size)raf=requestAnimationFrame(tick)};
+addEventListener('pointermove',ev=>{const e=ev.target.closest?.('.tilt');S.forEach((s,k)=>{if(k!==e){s.tx=0;s.ty=0}});if(!e)return;
+const r=e.getBoundingClientRect(),px=(ev.clientX-r.left)/r.width,py=(ev.clientY-r.top)/r.height,m=+e.dataset.tilt;
+const s=S.get(e)||{x:0,y:0,tx:0,ty:0};s.tx=(px-.5)*2*m;s.ty=-(py-.5)*2*m;S.set(e,s);e.classList.add('on');e.style.setProperty('--mx',px*100+'%');e.style.setProperty('--my',py*100+'%');raf||(raf=requestAnimationFrame(tick))},{passive:true});
+document.addEventListener('pointerleave',()=>S.forEach(s=>{s.tx=0;s.ty=0}));}
